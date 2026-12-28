@@ -1,0 +1,412 @@
+@import '@fontsource/shantell-sans/latin-400.css';
+@import '@fontsource/shantell-sans/latin-500.css';
+
+:root {
+  --ink: #6b4a35;
+  --ink-soft: #8a6a52;
+  --line: #b89f86;
+  --paper: #fdf0df;
+  --sand: #f6dcb8;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+}
+
+body {
+  background: var(--sand);
+  color: var(--ink);
+  font-family: 'Shantell Sans', 'Comic Sans MS', cursive;
+}
+
+button {
+  border: 0;
+  padding: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 4px;
+  border-radius: 12px;
+}
+
+/* ---------- Scene ----------
+   The background always covers the scene and is anchored to its bottom, so
+   --base (where the mound sits) can be derived from the drawn image height.
+   Everything in the garden is measured in --k, one "mockup pixel". */
+.scene {
+  --title-size: clamp(1.9rem, min(9vw, 9svh), 5.5rem);
+  --title-top: clamp(0.9rem, 6svh, 5rem);
+  --image-height: max(100svh, 100vw / 1.5);
+  --base: calc(var(--image-height) * 0.175);
+  --title-space: calc(var(--title-top) + var(--title-size) * 1.75);
+  --k: min(100vw / 900, (100svh - var(--base) - var(--title-space)) / 560);
+
+  position: relative;
+  height: 100svh;
+  min-height: 300px;
+  overflow: hidden;
+  background: var(--paper);
+}
+
+.background {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center bottom;
+}
+
+/* ---------- Title ---------- */
+.title {
+  position: absolute;
+  top: var(--title-top);
+  left: 50%;
+  translate: -50% 0;
+  font-size: var(--title-size);
+  white-space: nowrap;
+}
+
+.title h1 {
+  margin: 0;
+  font-size: 1em;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.title-underline {
+  position: absolute;
+  top: 1.22em;
+  left: 0.7em;
+  width: 7.7em;
+  fill: #d3b48f;
+}
+
+.ladybug {
+  position: absolute;
+  top: 0.88em;
+  left: 7.6em;
+  width: 0.62em;
+  rotate: -6deg;
+}
+
+.title-trail {
+  position: absolute;
+  top: 0.4em;
+  left: 8.6em;
+  width: 2.1em;
+  overflow: visible;
+  fill: none;
+  stroke: var(--line);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-dasharray: 7 6 9 7;
+}
+
+/* ---------- Garden ---------- */
+.garden {
+  position: absolute;
+  left: 50%;
+  bottom: var(--base);
+  width: 0;
+  height: 0;
+}
+
+.garden > *,
+.seedling > * {
+  position: absolute;
+}
+
+.garden img {
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.ground-shadow {
+  left: calc(-440 * var(--k));
+  bottom: calc(-14 * var(--k));
+  width: calc(880 * var(--k));
+  height: calc(46 * var(--k));
+  background: radial-gradient(closest-side, rgb(120 80 45 / 0.35), transparent);
+}
+
+.mound {
+  left: calc(-452 * var(--k));
+  bottom: 0;
+  width: calc(880 * var(--k));
+}
+
+.mouse {
+  left: calc(-385 * var(--k));
+  bottom: calc(62 * var(--k));
+  width: calc(236 * var(--k));
+}
+
+.snail {
+  left: calc(172 * var(--k));
+  bottom: calc(76 * var(--k));
+  width: calc(122 * var(--k));
+  rotate: 8deg;
+}
+
+.seedling {
+  left: 0;
+  bottom: calc(130 * var(--k));
+  width: 0;
+  height: calc(145 * var(--k));
+  transform-origin: 50% 100%;
+}
+
+.stem {
+  left: calc(-7 * var(--k));
+  bottom: 0;
+  width: calc(14 * var(--k));
+  height: 100%;
+}
+
+.leaf {
+  bottom: calc(128 * var(--k));
+  width: calc(136 * var(--k));
+}
+
+.leaf-left {
+  right: calc(-5 * var(--k));
+  transform-origin: 98% 98%;
+}
+
+.leaf-right {
+  left: calc(-3 * var(--k));
+  transform-origin: 2% 98%;
+}
+
+/* ---------- Water ---------- */
+.droplet-float {
+  left: calc(-29 * var(--k));
+  bottom: calc(375 * var(--k));
+  width: calc(58 * var(--k));
+  animation: float 3.6s ease-in-out infinite;
+}
+
+.droplet {
+  display: block;
+  width: 100%;
+  filter: saturate(0.85);
+}
+
+.effects {
+  left: 0;
+  bottom: 0;
+  pointer-events: none;
+}
+
+.falling-drop {
+  position: absolute;
+  left: calc(-29 * var(--k));
+  bottom: calc(375 * var(--k));
+  width: calc(58 * var(--k));
+  filter: saturate(0.85);
+}
+
+.splash-dot {
+  position: absolute;
+  left: calc(-5 * var(--k));
+  bottom: calc(272 * var(--k));
+  width: calc(10 * var(--k));
+  height: calc(10 * var(--k));
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #e4f4fd, #7fc0ea 75%);
+}
+
+.water-button {
+  left: calc(-150 * var(--k));
+  bottom: calc(140 * var(--k));
+  width: calc(300 * var(--k));
+  height: calc(345 * var(--k));
+  touch-action: manipulation;
+}
+
+.hint {
+  left: 0;
+  bottom: 0;
+  color: var(--ink-soft);
+  pointer-events: none;
+  transition: opacity 0.9s ease;
+}
+
+.hint.is-hidden {
+  opacity: 0;
+}
+
+.hint > * {
+  position: absolute;
+}
+
+.hint span {
+  left: calc(50 * var(--k));
+  bottom: calc(505 * var(--k));
+  translate: -50% 0;
+  rotate: -4deg;
+  font-size: max(1rem, 38 * var(--k));
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.hint svg {
+  overflow: visible;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.hint-arrow {
+  left: calc(50 * var(--k));
+  bottom: calc(430 * var(--k));
+  width: calc(44 * var(--k));
+}
+
+.hint-sparks {
+  left: calc(-76 * var(--k));
+  bottom: calc(425 * var(--k));
+  width: calc(36 * var(--k));
+}
+
+@keyframes float {
+  50% {
+    translate: 0 6%;
+  }
+}
+
+/* ---------- About ---------- */
+.about-link {
+  position: absolute;
+  top: max(0.75rem, env(safe-area-inset-top));
+  right: max(1rem, env(safe-area-inset-right));
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 44px;
+  padding: 0 0.4rem;
+  font-size: clamp(1.05rem, 1.6vw, 1.4rem);
+}
+
+.about-link img {
+  width: 1.7em;
+  opacity: 0.8;
+  filter: saturate(0.7);
+}
+
+.about-link span {
+  border-bottom: 2px solid var(--line);
+  line-height: 1.3;
+}
+
+.about-link:hover span {
+  border-color: var(--ink);
+}
+
+.about {
+  width: min(92vw, 33rem);
+  max-height: 88svh;
+  border: 0;
+  border-radius: 18px 22px 16px 24px;
+  padding: 0;
+  background: #fffaf1;
+  color: var(--ink);
+  box-shadow: 0 18px 50px rgb(90 60 35 / 0.28);
+}
+
+.about::backdrop {
+  background: rgb(92 68 46 / 0.35);
+}
+
+.about[open] {
+  animation: note-in 0.28s ease-out;
+}
+
+.about-note {
+  padding: 2rem clamp(1.4rem, 5vw, 2.4rem) 1.6rem;
+  font-size: 1.08rem;
+  line-height: 1.6;
+}
+
+.about-note h2 {
+  margin: 0 2.5rem 0.8rem 0;
+  font-size: 1.6rem;
+  font-weight: 500;
+  line-height: 1.25;
+}
+
+.about-note p {
+  margin: 0 0 0.9rem;
+}
+
+.about-close {
+  position: absolute;
+  top: 0.8rem;
+  right: 0.8rem;
+  width: 44px;
+  height: 44px;
+}
+
+.about-close svg {
+  display: block;
+  width: 22px;
+  margin: auto;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+}
+
+@keyframes note-in {
+  from {
+    opacity: 0;
+    translate: 0 12px;
+  }
+}
+
+/* ---------- Phones and other tall screens ---------- */
+@media (max-aspect-ratio: 4/5) {
+  .scene {
+    --title-size: clamp(1.9rem, 10vw, 5rem);
+    --title-top: max(4.5rem, 18svh);
+    --image-height: max(100svh, 100vw * 1.777);
+    --base: calc(var(--image-height) * 0.12);
+    --k: min(100vw / 690, (100svh - var(--base) - var(--title-space)) / 560);
+  }
+
+  .title-trail {
+    display: none;
+  }
+
+  .mouse {
+    left: calc(-335 * var(--k));
+  }
+
+  .hint span {
+    font-size: max(1.25rem, 38 * var(--k));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .droplet-float,
+  .about[open] {
+    animation: none;
+  }
+}

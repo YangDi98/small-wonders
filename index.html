@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Small Wonders</title>
+    <meta
+      name="description"
+      content="A quiet little corner of the internet, made for small moments of delight. Come and water the seedling."
+    />
+    <meta name="theme-color" content="#fdf0df" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <main class="scene">
+      <picture>
+        <source media="(max-aspect-ratio: 4/5)" srcset="/src/assets/bg-portrait.webp" />
+        <img class="background" src="/src/assets/bg-landscape.webp" alt="" />
+      </picture>
+
+      <header class="title">
+        <h1>Small Wonders</h1>
+        <svg class="title-underline" viewBox="0 0 560 24" aria-hidden="true">
+          <path d="M2 14 C90 2 190 1 290 8 C390 15 470 13 558 1 C480 20 390 23 288 16 C190 9 110 9 40 17 C70 11 60 10 2 14 Z" />
+        </svg>
+        <img class="ladybug" src="/src/assets/ladybug.webp" alt="" />
+        <svg class="title-trail" viewBox="0 0 170 70" aria-hidden="true">
+          <path d="M5 62 C50 60 95 45 98 25 C100 8 72 8 74 25 C76 45 125 45 165 18" />
+        </svg>
+      </header>
+
+      <div class="garden">
+        <div class="ground-shadow"></div>
+        <div class="seedling" id="seedling">
+          <img class="stem" src="/src/assets/stem.webp" alt="" />
+          <img class="leaf leaf-left" id="leaf-left" src="/src/assets/leaf-left.webp" alt="" />
+          <img class="leaf leaf-right" id="leaf-right" src="/src/assets/leaf-right.webp" alt="" />
+        </div>
+        <img class="mound" src="/src/assets/mound.webp" alt="" />
+        <img
+          class="mouse"
+          src="/src/assets/mouse.webp"
+          alt="A small grey mouse looking up at the seedling"
+        />
+        <img class="snail" src="/src/assets/snail.webp" alt="A little snail with a spiral shell" />
+
+        <div class="hint" id="hint" aria-hidden="true">
+          <span>Click to water</span>
+          <svg class="hint-arrow" viewBox="0 0 50 80">
+            <path d="M41 4 C43 30 32 54 8 73 M12 51 L7 74 L30 71" />
+          </svg>
+          <svg class="hint-sparks" viewBox="0 0 40 46">
+            <path d="M25 4 L35 20 M4 30 L20 39" />
+          </svg>
+        </div>
+
+        <div class="droplet-float">
+          <img class="droplet" id="droplet" src="/src/assets/droplet.webp" alt="" />
+        </div>
+        <div class="effects" id="effects" aria-hidden="true"></div>
+        <button class="water-button" id="water-button" type="button" aria-label="Water the seedling"></button>
+      </div>
+
+      <button class="about-link" id="about-open" type="button" aria-haspopup="dialog">
+        <img src="/src/assets/butterfly.webp" alt="" />
+        <span>About</span>
+      </button>
+    </main>
+
+    <dialog class="about" id="about" aria-labelledby="about-title">
+      <div class="about-note">
+        <button class="about-close" id="about-close" type="button" aria-label="Close">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5 L19 19 M19 5 L5 19" /></svg>
+        </button>
+        <h2 id="about-title">About Small Wonders</h2>
+        <p>
+          Small Wonders is a quiet little corner of the internet, made for small moments of delight.
+        </p>
+        <p>
+          Right now, there's a seedling here. You can water it, or just sit with the mouse and the
+          snail for a while.
+        </p>
+        <p>
+          There's nothing to win and nothing to sign up for. More small wonders may grow here in
+          time.
+        </p>
+        <p><em>Thanks for stopping by.</em></p>
+      </div>
+    </dialog>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
