@@ -2,5 +2,6 @@
   "$schema": "https://unpkg.com/wrangler/config-schema.json",
   "name": "small-wonders",
   "compatibility_date": "2026-12-29",
-  "assets": { "directory": "./dist" }
+  "assets": { "directory": "./dist" },
+  "previews": {}
 }

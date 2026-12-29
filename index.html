@@ -9,7 +9,16 @@
       content="A quiet little corner of the internet, made for small moments of delight. Come and water the seedling."
     />
     <meta name="theme-color" content="#fdf0df" />
+    <!--
+      SVG favicon.svg is invisible in Safari 18 and earlier, and some tools
+      (feed readers, link previews) request /favicon.ico directly without
+      reading this file. The sizes="32x32" on the .ico link also keeps Chrome
+      from preferring the .ico over the sharper SVG. Regenerate these with
+      `npm run favicons` if favicon.svg changes.
+    -->
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="stylesheet" href="/src/style.css" />
   </head>
   <body>
